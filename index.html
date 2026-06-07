@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play Tic-Tac-Toe against an unbeatable AI powered by the Minimax algorithm with Alpha-Beta Pruning. Features multiple difficulty levels, score tracking, move history, and a stunning modern UI." />
+  <meta name="keywords" content="Tic-Tac-Toe, AI, Minimax, Alpha-Beta Pruning, Game Theory, HTML, CSS, JavaScript" />
+  <meta name="author" content="Tic-Tac-Toe AI Project" />
+  <meta name="theme-color" content="#0a0a1a" />
+
+  <title>Tic-Tac-Toe AI — Minimax Algorithm</title>
+
+  <!-- Favicon (emoji-based SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Confetti canvas for win celebrations -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-container">
+
+    <!-- ═══════════════════ HEADER ═══════════════════ -->
+    <header class="header" role="banner">
+      <div class="header__title">
+        <div class="header__icon" aria-hidden="true">🎮</div>
+        <div class="header__text">
+          <h1>Tic-Tac-Toe AI</h1>
+          <p>Minimax · Alpha-Beta Pruning</p>
+        </div>
+      </div>
+      <div class="header__controls">
+        <button class="icon-btn" id="btn-sound" title="Toggle Sound" aria-label="Toggle sound effects">
+          🔊
+        </button>
+        <button class="icon-btn" id="btn-theme" title="Toggle Theme" aria-label="Toggle dark/light theme">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════ MAIN LAYOUT ═══════════════════ -->
+    <main class="main-layout" role="main">
+
+      <!-- ── Left Panel: Scoreboard ── -->
+      <section class="panel panel--score" aria-label="Scoreboard">
+        <div class="panel__header">
+          <span class="panel__header-icon" aria-hidden="true">🏆</span>
+          <span class="panel__header-text">Scoreboard</span>
+        </div>
+        <div class="score-cards">
+          <div class="score-card" id="score-card-x">
+            <div class="score-card__label">
+              <div class="score-card__marker score-card__marker--x">X</div>
+              <span class="score-card__name">You</span>
+            </div>
+            <span class="score-card__value" id="score-x">0</span>
+          </div>
+          <div class="score-card" id="score-card-o">
+            <div class="score-card__label">
+              <div class="score-card__marker score-card__marker--o">O</div>
+              <span class="score-card__name">AI</span>
+            </div>
+            <span class="score-card__value" id="score-o">0</span>
+          </div>
+          <div class="score-card" id="score-card-draw">
+            <div class="score-card__label">
+              <div class="score-card__marker score-card__marker--draw">═</div>
+              <span class="score-card__name">Draws</span>
+            </div>
+            <span class="score-card__value" id="score-draw">0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Center: Game Board ── -->
+      <section class="game-center" aria-label="Game area">
+
+        <!-- Status bar -->
+        <div class="status-bar" id="status-bar" role="status" aria-live="polite">
+          Your turn — place <strong>X</strong>
+        </div>
+
+        <!-- Board -->
+        <div class="board-wrapper">
+          <!-- Win lines (injected dynamically) -->
+          <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+            <button class="cell" data-index="0" role="gridcell" aria-label="Cell row 1, column 1" tabindex="0"></button>
+            <button class="cell" data-index="1" role="gridcell" aria-label="Cell row 1, column 2" tabindex="0"></button>
+            <button class="cell" data-index="2" role="gridcell" aria-label="Cell row 1, column 3" tabindex="0"></button>
+            <button class="cell" data-index="3" role="gridcell" aria-label="Cell row 2, column 1" tabindex="0"></button>
+            <button class="cell" data-index="4" role="gridcell" aria-label="Cell row 2, column 2" tabindex="0"></button>
+            <button class="cell" data-index="5" role="gridcell" aria-label="Cell row 2, column 3" tabindex="0"></button>
+            <button class="cell" data-index="6" role="gridcell" aria-label="Cell row 3, column 1" tabindex="0"></button>
+            <button class="cell" data-index="7" role="gridcell" aria-label="Cell row 3, column 2" tabindex="0"></button>
+            <button class="cell" data-index="8" role="gridcell" aria-label="Cell row 3, column 3" tabindex="0"></button>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <div class="difficulty-selector" role="radiogroup" aria-label="Difficulty level">
+            <button class="difficulty-btn" data-difficulty="easy" role="radio" aria-checked="false">☘️ Easy</button>
+            <button class="difficulty-btn difficulty-btn--active" data-difficulty="medium" role="radio" aria-checked="true">⚡ Medium</button>
+            <button class="difficulty-btn" data-difficulty="hard" role="radio" aria-checked="false">🧠 Hard</button>
+          </div>
+          <button class="btn btn--primary" id="btn-restart" aria-label="Restart game">
+            🔄 Restart
+          </button>
+          <button class="btn" id="btn-reset-scores" aria-label="Reset all scores">
+            🗑️ Reset Scores
+          </button>
+        </div>
+
+      </section>
+
+      <!-- ── Right Panel: Move History ── -->
+      <section class="panel panel--history" aria-label="Move history">
+        <div class="panel__header">
+          <span class="panel__header-icon" aria-hidden="true">📜</span>
+          <span class="panel__header-text">Move History</span>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="history-empty">No moves yet — start playing!</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="footer" role="contentinfo">
+      Built with ❤️ — Powered by <strong>Minimax + Alpha-Beta Pruning</strong>
+    </footer>
+
+  </div>
+
+  <!-- ═══════════════════ RESULT OVERLAY ═══════════════════ -->
+  <div class="result-overlay" id="result-overlay" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="result-modal">
+      <div class="result-modal__emoji" id="result-emoji">🎉</div>
+      <h2 class="result-modal__title" id="result-title">You Win!</h2>
+      <p class="result-modal__sub" id="result-sub">Congratulations!</p>
+      <div class="result-modal__actions">
+        <button class="btn btn--primary" id="btn-play-again">🔄 Play Again</button>
+        <button class="btn" id="btn-close-modal">✖ Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Logic -->
+  <script src="script.js"></script>
+</body>
+</html>

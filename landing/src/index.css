@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════
+   Custom Base Styles
+   ═══════════════════════════════════════════════════ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    background: #030308;
+    color: #f0f0f8;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050510;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(124, 92, 252, 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(124, 92, 252, 0.5);
+  }
+
+  ::selection {
+    background: rgba(124, 92, 252, 0.3);
+    color: #fff;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   Custom Component Classes
+   ═══════════════════════════════════════════════════ */
+
+@layer components {
+  /* Glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, #7C5CFF, #A855F7, #22D3EE);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d, #ff9ff3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animated gradient border wrapper */
+  .gradient-border-wrapper {
+    position: relative;
+    padding: 1px;
+    border-radius: 1rem;
+    background: linear-gradient(
+      135deg,
+      rgba(124, 92, 252, 0.5),
+      rgba(168, 85, 247, 0.3),
+      rgba(34, 211, 238, 0.5),
+      rgba(124, 92, 252, 0.5)
+    );
+    background-size: 300% 300%;
+    animation: gradientShift 6s ease infinite;
+  }
+
+  .gradient-border-wrapper > * {
+    border-radius: calc(1rem - 1px);
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-center mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-base sm:text-lg text-gray-400 text-center max-w-2xl mx-auto mb-12 sm:mb-16;
+  }
+
+  /* Glow button */
+  .btn-glow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, #7C5CFF, #A855F7, #22D3EE);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    filter: blur(12px);
+  }
+
+  .btn-glow:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   Custom Utilities
+   ═══════════════════════════════════════════════════ */
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .text-shadow-glow {
+    text-shadow: 0 0 20px rgba(124, 92, 252, 0.5), 0 0 60px rgba(124, 92, 252, 0.2);
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   Gradient Mesh Background
+   ═══════════════════════════════════════════════════ */
+
+.gradient-mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(124, 92, 252, 0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 20%, rgba(168, 85, 247, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 50% 80%, rgba(34, 211, 238, 0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 90% 70%, rgba(255, 107, 107, 0.03) 0%, transparent 60%);
+}
+
+/* ═══════════════════════════════════════════════════
+   Floating Symbol Animation (CSS-only)
+   ═══════════════════════════════════════════════════ */
+
+.floating-symbol {
+  position: absolute;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
+  animation: floatSymbol linear infinite;
+}
+
+/* ═══════════════════════════════════════════════════
+   Timeline connector animations
+   ═══════════════════════════════════════════════════ */
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(124, 92, 252, 0.5),
+    rgba(34, 211, 238, 0.5),
+    transparent
+  );
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7C5CFF, #22D3EE);
+  box-shadow: 0 0 20px rgba(124, 92, 252, 0.5);
+  z-index: 2;
+}
+
+/* ═══════════════════════════════════════════════════
+   Flowchart connector lines
+   ═══════════════════════════════════════════════════ */
+
+.flow-connector {
+  position: relative;
+}
+
+.flow-connector::after {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 32px;
+  margin: 0 auto;
+  background: linear-gradient(to bottom, #7C5CFF, rgba(124, 92, 252, 0.2));
+}
+
+.flow-arrow {
+  display: block;
+  text-align: center;
+  color: #7C5CFF;
+  font-size: 1.25rem;
+  line-height: 1;
+  margin: 4px 0;
+  animation: pulseSoft 2s ease-in-out infinite;
+}
+
+/* ═══════════════════════════════════════════════════
+   Device Mockup Frame
+   ═══════════════════════════════════════════════════ */
+
+.device-frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(124, 92, 252, 0.3);
+  box-shadow:
+    0 0 40px rgba(124, 92, 252, 0.15),
+    0 0 80px rgba(124, 92, 252, 0.08),
+    0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+.device-frame::before {
+  content: '';
+  display: block;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.device-frame::after {
+  content: '● ● ●';
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.device-spotlight {
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse at center, rgba(124, 92, 252, 0.15) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(30px);
+}
+
+/* ═══════════════════════════════════════════════════
+   Mobile nav overlay
+   ═══════════════════════════════════════════════════ */
+
+.mobile-nav-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(3, 3, 8, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ═══════════════════════════════════════════════════
+   Shimmer effect for badges
+   ═══════════════════════════════════════════════════ */
+
+.badge-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(124, 92, 252, 0.1) 0%,
+    rgba(124, 92, 252, 0.2) 50%,
+    rgba(124, 92, 252, 0.1) 100%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 3s linear infinite;
+}
